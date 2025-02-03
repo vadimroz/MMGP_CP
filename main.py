@@ -66,7 +66,7 @@ labelled = np.arange(LABELED_SAMPLES)
 x_pos_labelled = np.linspace(start_x, stop_x, lx)
 y_pos_labelled = np.linspace(start_y, stop_y, ly)
 yl, xl = np.meshgrid(y_pos_labelled, x_pos_labelled)
-root_path = f'GRP_CP/final_rtfs/{int(reverb * 1000)}_rvrb/test_{snr}_db'
+root_path = f'/final_rtfs/{int(reverb * 1000)}_rvrb/test_{snr}_db'
 
 print(f'{root_path}')
 
@@ -110,7 +110,7 @@ for set_ in range(sets):
     nsample = int(beta * fs * 0.8)
 
     # Generate RIRs
-    h_file = f'GRP_CP/{root_path}/h_seed_123456789_{int(beta * 1000)}ms_n_{TOTAL_TRAIN_SAMPLES}_q_{TEST_SAMPLES}_set_{set_}.npz'
+    h_file = f'{root_path}/h_seed_123456789_{int(beta * 1000)}ms_n_{TOTAL_TRAIN_SAMPLES}_q_{TEST_SAMPLES}_set_{set_}.npz'
 
     if os.path.exists(h_file):
         h = np.load(h_file)
@@ -162,7 +162,7 @@ for set_ in range(sets):
 
     t = np.zeros((TOTAL_TRAIN_SAMPLES, MANIFOLDS))
 
-    RTF_train_filename = f'GRP_CP/{root_path}/RTF_seed_123456789_{int(beta * 1000)}ms_SNR_{snr}_xsample_{lx}_ysample_{ly}_total_train_{TOTAL_TRAIN_SAMPLES}_set_{set_}.npz_{biased}.npz'
+    RTF_train_filename = f'{root_path}/RTF_seed_123456789_{int(beta * 1000)}ms_SNR_{snr}_xsample_{lx}_ysample_{ly}_total_train_{TOTAL_TRAIN_SAMPLES}_set_{set_}.npz_{biased}.npz'
     if not os.path.exists(RTF_train_filename):
         print(f'Start calculating Train RTF for {TOTAL_TRAIN_SAMPLES} training samples\n')
         for i in tqdm(range(TOTAL_TRAIN_SAMPLES)):
@@ -208,7 +208,7 @@ for set_ in range(sets):
     RTF_test_container_biased = np.zeros((NFFT // 2 + 1, TEST_SAMPLES, MANIFOLDS), dtype=np.complex128)
     RTF_test_container_unbiased = np.zeros((NFFT // 2 + 1, TEST_SAMPLES, MANIFOLDS), dtype=np.complex128)
 
-    RTF_test_filename = f'GRP_CP/{root_path}/RTF_seed_123456789_{int(beta * 1000)}ms_SNR_{snr}_xsample_{lx}_ysample_{ly}_total_test_{TEST_SAMPLES}_set_{set_}.npz_{biased}.npz'
+    RTF_test_filename = f'{root_path}/RTF_seed_123456789_{int(beta * 1000)}ms_SNR_{snr}_xsample_{lx}_ysample_{ly}_total_test_{TEST_SAMPLES}_set_{set_}.npz_{biased}.npz'
     if not os.path.exists(RTF_test_filename):
         print(f'Start calculating Test RTF for {TEST_SAMPLES} test samples ate SNR {snr}\n')
         for i in tqdm(range(TEST_SAMPLES)):
@@ -266,7 +266,7 @@ for set_ in range(sets):
                       likelihood=likelihood,
                       labeled_samples=lx*ly)
 
-    checkpoint = torch.load(f'GRP_CP/checkpoints/model_{snr}_db_{int(beta * 1000)}_ms.pth')
+    checkpoint = torch.load(f'checkpoints/model_{snr}_db_{int(beta * 1000)}_ms.pth')
     model.load_state_dict(checkpoint['model_state_dict'])
     likelihood.load_state_dict(checkpoint['likelihood_state_dict'])
     model.eval()
